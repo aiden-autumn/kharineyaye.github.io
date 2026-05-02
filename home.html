@@ -1,0 +1,270 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Kharine Yaye | Engineering Portfolio</title>
+  <link rel="stylesheet" href="styles.css">
+</head>
+
+<body>
+
+  <nav>
+    <a href="#about">About</a>
+    <a href="#projects">Projects</a>
+    <a href="#experience">Experience</a>
+    <a href="#skills">Skills</a>
+    <a href="#contact">Contact</a>
+    <a href="/details/details.html">Case Studies</a>
+  </nav>
+
+  <div class="folder-wrapper">
+    <div class="folder-body">
+      <div class="folder-inner">
+
+        <!-- COVER / HEADER -->
+        <header>
+          <div class="photo-slot">
+            <img src="./portfolio_me.jpg" alt="Kharine Yaye"
+              style="width:100%;height:100%;object-fit:cover;object-position:top center;filter:grayscale(15%);"
+            >
+          </div>
+
+          <div class="header-text">
+            <div class="file-label">Portfolio — Engineering</div>
+            <h1>Kharine<br><em>Yaye</em></h1>
+            <p class="header-subtitle">Mechanical Engineering · CAD · Embedded Systems</p>
+            <div class="header-meta">
+              <div class="meta-item">Purdue University Indianapolis</div>
+              <div class="meta-item">Class of 2029</div>
+              <div class="meta-item">Indianapolis, IN</div>
+            </div>
+          </div>
+
+          <div class="header-stamp">In Progress</div>
+        </header>
+
+        <!-- ABOUT -->
+        <section id="about">
+          <div class="section-header">
+            <span class="section-number">01</span>
+            <h2>About</h2>
+            <div class="section-rule"></div>
+          </div>
+          <div class="about-grid">
+            <div class="about-text">
+              <p>
+                Mechanical Engineering student at Purdue University Indianapolis
+                focused on hands-on design and prototyping.
+              </p>
+              <p>
+                My work spans CAD design (Fusion 360), Arduino-based embedded systems,
+                and Python-driven signal processing, with projects involving
+                electro-mechanical systems and hardware integration.
+              </p>
+              <p>
+                I am particularly interested in designing and building complex physical
+                systems such as consumer hardware and robotics.
+              </p>
+            </div>
+            <div class="about-aside">
+              <div class="aside-label">Focus</div>
+              <div class="aside-text">
+                "Designing systems where software, electronics, and physical form
+                come together as one."
+              </div>
+            </div>
+          </div>
+        </section>
+
+        <!-- PROJECTS -->
+        <section id="projects">
+          <div class="section-header">
+            <span class="section-number">02</span>
+            <h2>Projects</h2>
+            <div class="section-rule"></div>
+          </div>
+
+          <div class="project-card">
+            <div class="project-card-top">
+              <h3>PokeTimer</h3>
+              <span class="project-status in-progress">In Progress</span>
+            </div>
+            <p>
+              Designing and prototyping an Arduino-based electro-mechanical system
+              featuring a countdown timer, LCD interface, and servo-driven locking
+              mechanism, integrated into a custom 3D-printed enclosure.
+            </p>
+            <p>
+              Focused on system integration from CAD design to physical assembly
+              and functional testing.
+            </p>
+            <div class="project-tags">
+              <span class="tag">Arduino</span>
+              <span class="tag">Fusion 360</span>
+              <span class="tag">Electronics</span>
+              <span class="tag">Embedded Systems</span>
+              <span class="tag">3D Printing</span>
+            </div>
+            <div class="project-footer">
+              <a href="/projects/poketimer.html" class="details-link">View Details →</a>
+            </div>
+          </div>
+
+          <div class="project-card">
+            <div class="project-card-top">
+              <h3>EPICS Musical Tuner</h3>
+              <span class="project-status in-progress">In Progress</span>
+            </div>
+            <p>
+              Developing a Python-based real-time pitch detection system with FFT
+              signal processing, integrated with a custom Fusion 360-designed and
+              3D printed enclosure housing the microphone, speaker, and haptic
+              feedback components.
+            </p>
+            <div class="project-tags">
+              <span class="tag">Python</span>
+              <span class="tag">Fusion 360</span>
+              <span class="tag">Signal Processing</span>
+              <span class="tag">3D Printing</span>
+              <span class="tag">Hardware Integration</span>
+            </div>
+            <div class="project-footer">
+              <a href="/projects/epics.html" class="details-link">View Details →</a>
+            </div>
+          </div>
+
+          <div class="project-card">
+            <div class="project-card-top">
+              <h3>Distracted Driving Detection Model</h3>
+              <span class="project-status complete">Complete</span>
+            </div>
+            <p>
+              Built and validated a VGG16 transfer learning pipeline and neural network
+              classifier for image-based driver behavior detection, completing the full
+              ML workflow from dataset preparation to model evaluation and saliency
+              map analysis.
+            </p>
+            <div class="project-tags">
+              <span class="tag">Machine Learning</span>
+              <span class="tag">Python</span>
+              <span class="tag">TensorFlow</span>
+              <span class="tag">Computer Vision</span>
+            </div>
+            <div class="project-footer">
+              <a href="/projects/driver.html" class="details-link">View Details →</a>
+            </div>
+          </div>
+        </section>
+
+        <!-- EXPERIENCE -->
+        <section id="experience">
+          <div class="section-header">
+            <span class="section-number">03</span>
+            <h2>Experience</h2>
+            <div class="section-rule"></div>
+          </div>
+
+          <div class="exp-item">
+            <div class="exp-date">Jul 2024</div>
+            <div class="exp-content">
+              <h3>Harvard BioSTAR Research Internship</h3>
+              <p>
+                Conducted cancer cell research involving fluorescence microscopy and
+                quantitative data analysis, developing strong experimental and
+                analytical skills in a lab setting.
+              </p>
+            </div>
+          </div>
+
+          <div class="exp-item">
+            <div class="exp-date">Mar – Jun 2024</div>
+            <div class="exp-content">
+              <h3>Inspirit AI Program</h3>
+              <p>
+                Developed and validated AI models including transfer learning with VGG16,
+                neural networks, and computer vision systems — completing a full machine
+                learning pipeline from data preparation through model evaluation and
+                results presentation.
+              </p>
+            </div>
+          </div>
+        </section>
+
+        <!-- SKILLS -->
+        <section id="skills">
+          <div class="section-header">
+            <span class="section-number">04</span>
+            <h2>Skills</h2>
+            <div class="section-rule"></div>
+          </div>
+          <div class="skills-grid">
+            <div class="skill-group">
+              <div class="skill-group-label">CAD & Design</div>
+              <div class="skill-list">
+                <span class="skill-item">Fusion 360</span>
+                <span class="skill-item">SolidWorks</span>
+                <span class="skill-item">3D Printing</span>
+                <span class="skill-item">Rapid Prototyping</span>
+              </div>
+            </div>
+            <div class="skill-group">
+              <div class="skill-group-label">Hardware</div>
+              <div class="skill-list">
+                <span class="skill-item">Arduino</span>
+                <span class="skill-item">Servo Motors</span>
+                <span class="skill-item">LCD Displays</span>
+                <span class="skill-item">Electronics</span>
+              </div>
+            </div>
+            <div class="skill-group">
+              <div class="skill-group-label">Programming</div>
+              <div class="skill-list">
+                <span class="skill-item">Python</span>
+                <span class="skill-item">Java</span>
+                <span class="skill-item">JavaScript, CSS, HTML</span>
+                <span class="skill-item">MATLAB</span>
+              </div>
+            </div>
+            <div class="skill-group">
+              <div class="skill-group-label">AI & Data</div>
+              <div class="skill-list">
+                <span class="skill-item">TensorFlow</span>
+                <span class="skill-item">Machine Learning</span>
+                <span class="skill-item">Computer Vision</span>
+                <span class="skill-item">Signal Processing</span>
+              </div>
+            </div>
+          </div>
+        </section>
+
+        <!-- CONTACT -->
+        <section id="contact">
+          <div class="section-header">
+            <span class="section-number">05</span>
+            <h2>Contact</h2>
+            <div class="section-rule"></div>
+          </div>
+          <div class="contact-grid">
+            <div class="contact-info">
+              <a href="mailto:kharineayaye@gmail.com">kharineayaye@gmail.com</a>
+              <a href="https://www.linkedin.com/in/kharine-yaye-456a72386/" target="_blank">LinkedIn Profile →</a>
+            </div>
+            <div>
+              <a href="/Kharine_Yaye_Resume.pdf" class="resume-btn" download>Download Resume</a>
+            </div>
+          </div>
+        </section>
+
+        <footer>
+          <span>© 2026 Kharine Yaye</span>
+          <span>Mechanical Engineering Portfolio</span>
+        </footer>
+
+      </div>
+    </div>
+  </div>
+
+  <script src="script.js"></script>
+</body>
+</html>

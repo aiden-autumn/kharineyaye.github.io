@@ -1,0 +1,288 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>EPICS Musical Tuner | Kharine Yaye</title>
+  <link rel="stylesheet" href="../styles.css">
+  <link rel="stylesheet" href="project.css">
+</head>
+
+<body>
+
+  <nav>
+    <a href="#overview">Overview</a>
+    <a href="#python">Pitch Detection</a>
+    <a href="#electronics">Electronics</a>
+    <a href="#casing">CAD Casing</a>
+    <a href="#accessibility">Accessibility</a>
+    <a href="#challenges">Challenges</a>
+    <a href="#status">Status</a>
+    <a href="/details/details.html">← All Projects</a>
+  </nav>
+
+  <div class="folder-wrapper">
+    <div class="folder-body">
+      <div class="folder-inner">
+
+        <header>
+          <div class="breadcrumb"><a href="../details/details.html">← Case Studies</a> / EPICS Musical Tuner</div>
+          <h1>EPICS<br><em>Musical Tuner</em></h1>
+          <p class="header-subtitle">Pitch Detection System for Visually Impaired Students</p>
+          <p class="header-date">Purdue EPICS Class — 2025–2026</p>
+          <div class="status-badge in-progress">🔧 In Progress</div>
+        </header>
+
+        <section id="overview">
+          <div class="section-header">
+            <span class="section-number">01</span>
+            <h2>Overview</h2>
+            <div class="section-rule"></div>
+          </div>
+          <p>
+            The EPICS Musical Tuner is an accessibility-focused engineering project developed
+            through Purdue's EPICS program. The goal is to build an affordable, easy-to-use
+            pitch detection tool for visually impaired music students who need real-time
+            feedback while tuning their instruments — without relying on a visual display.
+          </p>
+        </section>
+
+        <section id="python">
+          <div class="section-header">
+            <span class="section-number">02</span>
+            <h2>Python Pitch Detection</h2>
+            <div class="section-rule"></div>
+          </div>
+          <p>
+            The software side uses Python to capture live audio input and analyze it in
+            real time. The system processes the audio signal to identify the dominant
+            frequency being played and compares it against a reference pitch table.
+          </p>
+          <div class="detail-grid">
+            <div class="detail-card">
+              <h3>Audio Capture</h3>
+              <p>Uses PyAudio to stream microphone input in real time with a sliding window buffer.</p>
+            </div>
+            <div class="detail-card">
+              <h3>Frequency Analysis</h3>
+              <p>Applies Fast Fourier Transform (FFT) to extract the dominant frequency from the audio buffer.</p>
+            </div>
+            <div class="detail-card">
+              <h3>Pitch Matching</h3>
+              <p>Compares detected frequency against standard note frequencies (A4 = 440 Hz) to determine pitch accuracy.</p>
+            </div>
+          </div>
+          <div class="img-grid img-grid-two single" style="margin-top:20px;">
+            <div class="img-card">
+              <div class="img-placeholder">
+                  <img src="../images/code_1_tune.png" alt="Pitch detection output">
+              </div>
+              <p class="img-label">Pitch Detection Output</p>
+            </div>
+          </div>
+          <div class="tags" style="margin-top: 16px;">
+            <span class="tag">Python</span>
+            <span class="tag">PyAudio</span>
+            <span class="tag">NumPy</span>
+            <span class="tag">FFT</span>
+            <span class="tag">Signal Processing</span>
+          </div>
+        </section>
+
+        <section id="electronics">
+          <div class="section-header">
+            <span class="section-number">03</span>
+            <h2>Electronics</h2>
+            <div class="section-rule"></div>
+          </div>
+          <p>
+            A core part of the hardware integration involved working with a microphone
+            module to capture live audio input. The team experimented extensively with
+            the microphone — testing sensitivity, placement, and signal quality — to
+            ensure it could reliably pick up instrument pitch in a real environment.
+            Once the pitch is detected by the Python software, the signal is sent to
+            an Arduino, which then drives a vibration motor to vibrate at a specific
+            speed corresponding to whether the note is sharp, flat, or in tune.
+          </p>
+          <div class="detail-grid">
+            <div class="detail-card">
+              <h3>Microphone Module</h3>
+              <p>Tested and configured a microphone module for reliable audio capture — adjusting gain and placement to minimize noise and maximize pitch signal clarity.</p>
+            </div>
+            <div class="detail-card">
+              <h3>Arduino Integration</h3>
+              <p>The Arduino receives the pitch detection result from the Python script and translates it into a motor control signal — acting as the bridge between software and physical feedback.</p>
+            </div>
+            <div class="detail-card">
+              <h3>Vibration Motor</h3>
+              <p>A vibration motor is driven at different speeds based on the tuning state — fast vibration for sharp, slow for flat, and a steady pulse for in tune — giving the user non-visual feedback.</p>
+            </div>
+          </div>
+          <div class="img-grid img-grid-two single" style="margin-top:20px;">
+            <div class="img-card">
+              <div class="img-placeholder">
+                <img src="../images/electric_tune.jpg" alt="Electronics integration">
+                <svg width="28" height="28" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.2"><rect x="3" y="3" width="18" height="18" rx="2"/><circle cx="8.5" cy="8.5" r="1.5"/><path d="M21 15l-5-5L5 21"/></svg>
+              </div>
+              <p class="img-label">Electronics Integration</p>
+            </div>
+          </div>
+          <div class="tags" style="margin-top: 16px;">
+            <span class="tag">Arduino</span>
+            <span class="tag">Microphone Module</span>
+            <span class="tag">Vibration Motor</span>
+            <span class="tag">Serial Communication</span>
+            <span class="tag">Electronics</span>
+          </div>
+        </section>
+
+        <section id="casing">
+          <div class="section-header">
+            <span class="section-number">04</span>
+            <h2>Fusion 360 Casing Design</h2>
+            <div class="section-rule"></div>
+          </div>
+          <p>
+            The physical enclosure is being designed in Fusion 360 to house the microphone,
+            speaker, and supporting electronics. The design prioritizes tactile usability —
+            large buttons, clear physical layout, and a compact form factor so it can sit
+            on a music stand.
+          </p>
+          <div class="detail-grid">
+            <div class="detail-card">
+              <h3>Form Factor</h3>
+              <p>Compact rectangular enclosure designed to sit stably on a music stand or desk surface.</p>
+            </div>
+            <div class="detail-card">
+              <h3>Tactile Controls</h3>
+              <p>Large raised buttons for mode selection and volume, designed to be distinguishable by touch alone.</p>
+            </div>
+            <div class="detail-card">
+              <h3>Accessibility First</h3>
+              <p>No screen dependency — all feedback is delivered through audio cues and haptic signals.</p>
+            </div>
+          </div>
+          <div class="img-grid img-grid-two" style="margin-top:20px;">
+            <div class="img-card">
+              <div class="img-placeholder">
+                <img src="../images/cad_tune_1.png" alt="Cad design iteration">
+                <svg width="28" height="28" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.2"><rect x="3" y="3" width="18" height="18" rx="2"/><circle cx="8.5" cy="8.5" r="1.5"/><path d="M21 15l-5-5L5 21"/></svg>
+              </div>
+              <p class="img-label">1st Iteration of Fusion 360 CAD Model</p>
+            </div>
+            <div class="img-card">
+              <div class="img-placeholder">
+                <img src="../images/cad_tune_2.png" alt="Cad design iteration">
+                <svg width="28" height="28" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.2"><rect x="3" y="3" width="18" height="18" rx="2"/><circle cx="8.5" cy="8.5" r="1.5"/><path d="M21 15l-5-5L5 21"/></svg>
+              </div>
+              <p class="img-label">Latest Iteration of Fusion 360 CAD Model</p>
+            </div>
+          </div>
+          <div class="tags" style="margin-top: 16px;">
+            <span class="tag">Fusion 360</span>
+            <span class="tag">CAD</span>
+            <span class="tag">3D Printing</span>
+            <span class="tag">Prototyping</span>
+          </div>
+        </section>
+
+        <section id="accessibility">
+          <div class="section-header">
+            <span class="section-number">05</span>
+            <h2>Accessibility Mission</h2>
+            <div class="section-rule"></div>
+          </div>
+          <p>
+            This project was built with and for visually impaired students. Traditional
+            clip-on tuners and phone apps rely entirely on visual displays — a needle,
+            a color indicator, or a screen readout — which are inaccessible to blind or
+            low-vision users. The EPICS tuner replaces all visual feedback with non-visual alternatives.
+          </p>
+          <div class="detail-grid">
+            <div class="detail-card">
+              <h3>Audio Feedback</h3>
+              <p>Spoken or tonal cues tell the user whether they are sharp, flat, or in tune.</p>
+            </div>
+            <div class="detail-card">
+              <h3>Haptic Feedback</h3>
+              <p>Vibration patterns indicate tuning direction — short pulses for sharp, long for flat, steady for in tune.</p>
+            </div>
+            <div class="detail-card">
+              <h3>Simple Interface</h3>
+              <p>Minimal button layout with tactile markers so users can operate the device without any sighted assistance.</p>
+            </div>
+          </div>
+        </section>
+
+        <section id="challenges">
+          <div class="section-header">
+            <span class="section-number">06</span>
+            <h2>Challenges & Learnings</h2>
+            <div class="section-rule"></div>
+          </div>
+          <div class="detail-grid">
+            <div class="detail-card">
+              <h3>Noise Filtering</h3>
+              <p>Real-world audio environments are noisy. Getting clean frequency readings in a room with other instruments required filtering and windowing techniques.</p>
+            </div>
+            <div class="detail-card">
+              <h3>Latency</h3>
+              <p>Keeping detection fast enough to be useful in real time while maintaining accuracy was a key engineering tradeoff.</p>
+            </div>
+            <div class="detail-card">
+              <h3>Hardware Integration</h3>
+              <p>Connecting the Python software to physical haptic and audio output components required bridging software and embedded hardware thinking.</p>
+            </div>
+            <div class="detail-card">
+              <h3>Designing for Accessibility</h3>
+              <p>Designing for accessibility meant testing with actual visually impaired users early, which reshaped several design decisions.</p>
+            </div>
+            <div class="detail-card">
+              <h3>CAD to Physical</h3>
+              <p>Translating the Fusion 360 design into a functional 3D print required multiple iterations to get fitment and button placement right.</p>
+            </div>
+            <div class="detail-card">
+              <h3>Interdisciplinary Work</h3>
+              <p>Combining Python signal processing, CAD design, and electronics in one project required learning across multiple engineering disciplines simultaneously.</p>
+            </div>
+          </div>
+        </section>
+
+        <section id="status">
+          <div class="section-header">
+            <span class="section-number">07</span>
+            <h2>Current Status</h2>
+            <div class="section-rule"></div>
+          </div>
+          <div class="detail-grid">
+            <div class="detail-card done">
+              <h3>✅ Done</h3>
+              <p>Basic pitch detection pipeline working in Python. FFT frequency analysis validated against reference tones.</p>
+            </div>
+            <div class="detail-card in-progress">
+              <h3>🔧 In Progress</h3>
+              <p>Fusion 360 casing design. Audio feedback integration. Haptic motor wiring and electronics assembly.</p>
+            </div>
+            <div class="detail-card upcoming">
+              <h3>📋 Upcoming</h3>
+              <p>Full user testing with visually impaired students. Final assembly, polish, and project presentation.</p>
+            </div>
+          </div>
+        </section>
+
+        <section id="back">
+          <a href="/details/details.html" class="details-link">← Back to All Projects</a>
+        </section>
+
+        <footer>
+          <span>© 2026 Kharine Yaye</span>
+          <span>EPICS Musical Tuner</span>
+        </footer>
+
+      </div>
+    </div>
+  </div>
+
+  <script src="project.js"></script>
+</body>
+</html>

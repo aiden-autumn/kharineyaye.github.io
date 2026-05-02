@@ -1,0 +1,323 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Distracted Driving Detection | Kharine Yaye</title>
+  <link rel="stylesheet" href="../styles.css">
+  <link rel="stylesheet" href="project.css">
+</head>
+
+<body>
+
+  <nav>
+    <a href="#overview">Overview</a>
+    <a href="#dataset">Dataset</a>
+    <a href="#transfer">Transfer Learning</a>
+    <a href="#neural">Neural Networks</a>
+    <a href="#saliency">Saliency Maps</a>
+    <a href="#results">Results</a>
+    <a href="#challenges">Challenges</a>
+    <a href="#status">Status</a>
+    <a href="/details/details.html">← All Projects</a>
+  </nav>
+
+  <div class="folder-wrapper">
+    <div class="folder-body">
+      <div class="folder-inner">
+
+        <header>
+          <div class="breadcrumb"><a href="/details/details.html">← Case Studies</a> / Distracted Driving Detection</div>
+          <h1>Distracted Driving<br><em>Detection</em></h1>
+          <p class="header-subtitle">Image Classification Using Transfer Learning & Neural Networks</p>
+          <p class="header-date">Inspirit AI Program — 2024</p>
+          <div class="status-badge complete">✅ Complete</div>
+        </header>
+
+        <section id="overview">
+          <div class="section-header">
+            <span class="section-number">01</span>
+            <h2>Overview</h2>
+            <div class="section-rule"></div>
+          </div>
+          <p>
+            Distracted driving is one of the leading causes of road accidents worldwide.
+            This project was developed through the Inspirit AI program alongside teammates
+            Krishna Surapaneni, Ayaan Mohammed, Krish Saravanakumar, and Mahin Aftab.
+            The goal was to build a neural network that classifies driver behavior from
+            images — detecting whether a driver is attentive or engaged in a distracting
+            activity like drinking coffee, using a mirror, or reaching for the radio.
+          </p>
+        </section>
+
+        <section id="dataset">
+          <div class="section-header">
+            <span class="section-number">02</span>
+            <h2>Dataset</h2>
+            <div class="section-rule"></div>
+          </div>
+          <p>
+            The dataset contained labeled images of drivers across four behavioral classes.
+            Each class was split into training and test sets — training data prepared the
+            model while test data evaluated how well it generalized to new images.
+          </p>
+          <div class="detail-grid">
+            <div class="detail-card upcoming">
+              <h3>DrinkingCoffee</h3>
+              <p>Images of drivers holding or drinking a coffee cup while behind the wheel.</p>
+            </div>
+            <div class="detail-card upcoming">
+              <h3>UsingMirror</h3>
+              <p>Drivers adjusting or looking into the rearview mirror, classified as a distraction.</p>
+            </div>
+            <div class="detail-card done">
+              <h3>Attentive</h3>
+              <p>Drivers with both hands on the wheel, eyes forward — the baseline focused state.</p>
+            </div>
+            <div class="detail-card in-progress">
+              <h3>UsingRadio</h3>
+              <p>Drivers reaching toward or operating the car radio while driving.</p>
+            </div>
+          </div>
+          <p style="margin-top: 16px;">
+            Each class had approximately 1,600 training samples and 230 test samples,
+            keeping the split consistent across all four behaviors.
+          </p>
+          <div class="tags" style="margin-top: 12px;">
+            <span class="tag">Train/Test Split</span>
+            <span class="tag">Image Labeling</span>
+            <span class="tag">4 Behavior Classes</span>
+          </div>
+        </section>
+
+        <section id="transfer">
+          <div class="section-header">
+            <span class="section-number">03</span>
+            <h2>Transfer Learning</h2>
+            <div class="section-rule"></div>
+          </div>
+          <p>
+            Rather than training a neural network from scratch, the project used transfer
+            learning with VGG16 — a model pre-trained on millions of images. This allowed
+            the team to start with a powerful feature extractor and fine-tune it for
+            driver behavior classification, achieving higher accuracy with less training data.
+          </p>
+          <div class="detail-grid">
+            <div class="detail-card">
+              <h3>What Is Transfer Learning?</h3>
+              <p>Using a pre-existing trained model as a starting point, then adding new tasks on top to get results faster and more accurately.</p>
+            </div>
+            <div class="detail-card">
+              <h3>VGG16 Model</h3>
+              <p>Imported from TensorFlow Keras, the VGG16 expert was added to a Sequential model and fine-tuned for our 4-class driver dataset.</p>
+            </div>
+            <div class="detail-card">
+              <h3>Why It Worked</h3>
+              <p>Transfer learning allowed millions of images to be categorized at a faster rate with greater accuracy compared to training from scratch.</p>
+            </div>
+          </div>
+          <div class="img-grid img-grid-two" style="margin-top:18px;">
+            <div class="img-card">
+              <img src="../images/transfer_1.png" alt="Transfer learning accuracy curve">
+              <p class="img-label">Transfer Learning Curve</p>
+            </div>
+            <div class="img-card">
+              <img src="../images/transfer_2.png" alt="Transfer learning code">
+              <p class="img-label">Training & Validation Code</p>
+            </div>
+          </div>
+          <div class="tags" style="margin-top: 16px;">
+            <span class="tag">VGG16</span>
+            <span class="tag">TensorFlow</span>
+            <span class="tag">Keras</span>
+            <span class="tag">Transfer Learning</span>
+          </div>
+        </section>
+
+        <section id="neural">
+          <div class="section-header">
+            <span class="section-number">04</span>
+            <h2>Neural Networks</h2>
+            <div class="section-rule"></div>
+          </div>
+          <p>
+            Neural networks are models that process data similarly to the human brain —
+            trained to make intelligent decisions by learning patterns from labeled examples.
+            In this project, the input was pixel data from driver images and the output was
+            a classification label for the driver's behavior.
+          </p>
+          <div class="detail-grid">
+            <div class="detail-card">
+              <h3>Input</h3>
+              <p>Pixel values from driver images fed into the network as numerical data for the model to analyze.</p>
+            </div>
+            <div class="detail-card">
+              <h3>Hidden Layers</h3>
+              <p>Multiple hidden layers learned to detect visual patterns — hands, body position, objects — that distinguish each behavior class.</p>
+            </div>
+            <div class="detail-card">
+              <h3>Output</h3>
+              <p>A classification label such as "DrinkingCoffee" or "Attentive" predicting what the driver is doing in the image.</p>
+            </div>
+          </div>
+          <div class="img-grid img-grid-two" style="margin-top:18px;">
+            <div class="img-card">
+              <img src="../images/neural_1.png" alt="Neural network classification input">
+              <p class="img-label">Classification Input</p>
+            </div>
+            <div class="img-card">
+              <img src="../images/neural_2.png" alt="Neural network classification output">
+              <p class="img-label">Classification Output</p>
+            </div>
+          </div>
+          <div class="tags" style="margin-top: 16px;">
+            <span class="tag">Neural Networks</span>
+            <span class="tag">Python</span>
+            <span class="tag">Image Classification</span>
+            <span class="tag">TensorFlow</span>
+          </div>
+        </section>
+
+        <section id="saliency">
+          <div class="section-header">
+            <span class="section-number">05</span>
+            <h2>Saliency Maps</h2>
+            <div class="section-rule"></div>
+          </div>
+          <p>
+            Saliency maps visualize which pixels in an input image were most influential
+            when the model made its classification decision. This gave insight into what
+            the network was actually "looking at" — making the model more interpretable
+            and helping the team verify it was detecting the right visual cues.
+          </p>
+          <div class="detail-grid">
+            <div class="detail-card">
+              <h3>What They Show</h3>
+              <p>Highlighted regions of the image that most strongly influenced the model's prediction — essentially a heatmap of model attention.</p>
+            </div>
+            <div class="detail-card">
+              <h3>How They Were Used</h3>
+              <p>Saliency maps confirmed the model was focusing on relevant driver actions — like a hand reaching for the radio — rather than background noise.</p>
+            </div>
+            <div class="detail-card">
+              <h3>Key Finding</h3>
+              <p>For UsingRadio, the model correctly highlighted the arm and radio area as the most salient region, validating the classification logic.</p>
+            </div>
+          </div>
+          <div class="img-grid img-grid-two" style="margin-top:18px;">
+            <div class="img-card">
+              <img src="../images/map_1.png" alt="Saliency map input — attentive and UsingRadio drivers">
+              <p class="img-label">Saliency Map Input — Attentive & UsingRadio</p>
+            </div>
+            <div class="img-card">
+              <img src="../images/map_2.png" alt="Saliency map output">
+              <p class="img-label">Saliency Map Output</p>
+            </div>
+          </div>
+          <div class="tags" style="margin-top: 16px;">
+            <span class="tag">Saliency Maps</span>
+            <span class="tag">Model Interpretability</span>
+            <span class="tag">Computer Vision</span>
+          </div>
+        </section>
+
+        <section id="results">
+          <div class="section-header">
+            <span class="section-number">06</span>
+            <h2>Results & Key Takeaways</h2>
+            <div class="section-rule"></div>
+          </div>
+          <p>
+            The model successfully classified all four driver behavior classes with strong
+            accuracy. The confusion matrix showed 659 true positives for attentive drivers
+            and 174 true positives for distracted ones, with relatively low false positive
+            and false negative counts.
+          </p>
+          <div class="detail-grid">
+            <div class="detail-card done">
+              <h3>✅ Strong Classification</h3>
+              <p>The model correctly identified attentive vs. distracted drivers across all four behavior classes in the test set.</p>
+            </div>
+            <div class="detail-card done">
+              <h3>✅ Transfer Learning Win</h3>
+              <p>VGG16 transfer learning significantly outperformed training from scratch, confirming it as the right architectural choice.</p>
+            </div>
+            <div class="detail-card done">
+              <h3>✅ Real-World Potential</h3>
+              <p>If scaled, this system could assist law enforcement in detecting non-attentive drivers and potentially replace speed cameras.</p>
+            </div>
+          </div>
+        </section>
+
+        <section id="challenges">
+          <div class="section-header">
+            <span class="section-number">07</span>
+            <h2>Challenges & Learnings</h2>
+            <div class="section-rule"></div>
+          </div>
+          <div class="detail-grid">
+            <div class="detail-card">
+              <h3>Image Variability</h3>
+              <p>Driver images varied in lighting, camera angle, and image quality, making it harder for the model to consistently identify the same behaviors.</p>
+            </div>
+            <div class="detail-card">
+              <h3>Interpreting Saliency Maps</h3>
+              <p>Understanding what the model was focusing on required careful analysis. Some saliency maps highlighted unexpected regions that pushed the team to dig deeper.</p>
+            </div>
+            <div class="detail-card">
+              <h3>Transfer Learning Tradeoffs</h3>
+              <p>Fine-tuning VGG16 correctly took experimentation — too many frozen layers reduced performance, too few caused overfitting.</p>
+            </div>
+            <div class="detail-card">
+              <h3>Working as a Team</h3>
+              <p>Coordinating across five team members meant clearly dividing tasks like data prep, model training, and saliency analysis while keeping results consistent.</p>
+            </div>
+            <div class="detail-card">
+              <h3>Model Interpretability</h3>
+              <p>A highly accurate model isn't enough — understanding why it made a decision was just as important for a safety-critical application like driver monitoring.</p>
+            </div>
+            <div class="detail-card">
+              <h3>Real-World Gap</h3>
+              <p>Controlled dataset images don't fully reflect real driving conditions. Generalizing the model beyond the training dataset remains an open challenge.</p>
+            </div>
+          </div>
+        </section>
+
+        <section id="status">
+          <div class="section-header">
+            <span class="section-number">08</span>
+            <h2>Current Status</h2>
+            <div class="section-rule"></div>
+          </div>
+          <div class="detail-grid">
+            <div class="detail-card done">
+              <h3>✅ Done</h3>
+              <p>Full ML pipeline completed — dataset preparation, VGG16 transfer learning, neural network training, saliency map analysis, and final presentation delivered.</p>
+            </div>
+            <div class="detail-card done">
+              <h3>✅ Done</h3>
+              <p>Confusion matrix results validated. Model successfully classifies all four driver behavior classes with strong accuracy on the test set.</p>
+            </div>
+            <div class="detail-card upcoming">
+              <h3>📋 Future Ideas</h3>
+              <p>Potential to expand to more behavior classes, test on real dashcam footage, or integrate into a live detection system with a camera feed.</p>
+            </div>
+          </div>
+        </section>
+
+        <section id="back">
+          <a href="/details/details.html" class="details-link">← Back to All Projects</a>
+        </section>
+
+        <footer>
+          <span>© 2026 Kharine Yaye</span>
+          <span>Distracted Driving Detection</span>
+        </footer>
+
+      </div>
+    </div>
+  </div>
+
+  <script src="project.js"></script>
+</body>
+</html>
